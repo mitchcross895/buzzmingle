@@ -396,7 +396,11 @@
 
   // ---------- Boot ----------
 
+  // Paint the login form immediately rather than a blank gap while the
+  // session check is in flight; it's replaced by the dashboard if already logged in.
+  showLogin();
+
   fetch('/api/admin/me').then((r) => r.json()).then(({ isAdmin }) => {
-    if (isAdmin) initDashboard(); else showLogin();
+    if (isAdmin) initDashboard();
   });
 })();

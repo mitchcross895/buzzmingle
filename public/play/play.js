@@ -160,6 +160,16 @@
     }
   }
 
+  // Paint immediately from local state rather than a blank "connecting" gap;
+  // the connect handler below corrects this once the server confirms.
+  const initiallyStored = loadStored();
+  if (initiallyStored && initiallyStored.id && initiallyStored.token) {
+    me = initiallyStored;
+    showLobby();
+  } else {
+    showJoin();
+  }
+
   socket.on('connect', () => {
     const stored = loadStored();
     if (stored && stored.id && stored.token) {

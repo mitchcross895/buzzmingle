@@ -3,6 +3,10 @@
   const socket = io();
   let timerRaf = null;
 
+  // Paint the QR screen immediately rather than a blank "connecting" state;
+  // display:hello will correct this once the socket handshake completes.
+  showQR();
+
   function render(templateId) {
     const tpl = document.getElementById(templateId);
     app.innerHTML = '';
