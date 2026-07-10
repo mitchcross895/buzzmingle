@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BuzzMingle — Admin</title>
+  <link rel="stylesheet" href="/shared/base.css" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <template id="tpl-login">
+    <div class="center-screen">
+      <form id="login-form" class="card login-card">
+        <div class="brand" style="font-size:1.6rem;"><span class="buzz">Buzz</span><span class="mingle">Mingle</span> Admin</div>
+        <label for="password-input">Host password</label>
+        <input id="password-input" type="password" autocomplete="current-password" required />
+        <button type="submit">Enter</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </div>
+  </template>
+
+  <template id="tpl-dashboard">
+    <div class="dashboard">
+      <header class="topbar">
+        <div class="brand"><span class="buzz">Buzz</span><span class="mingle">Mingle</span></div>
+        <span class="pill" id="phase-pill">phase: --</span>
+        <span class="pill" id="player-count-pill">0 players</span>
+        <div class="spacer"></div>
+        <button class="secondary" data-action="show-qr">Show QR</button>
+        <button class="secondary" data-action="show-lobby">Show Lobby</button>
+        <button class="secondary" data-action="show-scoreboard">Scoreboard</button>
+        <button class="ghost" data-action="end-game">End Game</button>
+        <button class="danger" data-action="reset-game">Reset</button>
+        <button class="ghost" data-action="logout">Logout</button>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="run">Run Game</button>
+        <button class="tab-btn" data-tab="questions">Questions</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+      </nav>
+
+      <section id="tab-run" class="tab-panel active">
+        <div class="run-layout">
+          <div class="card question-queue">
+            <h3>Question Queue</h3>
+            <div id="question-list" class="question-list"></div>
+          </div>
+          <div class="card now-playing">
+            <h3>Now Playing</h3>
+            <div id="now-playing-body">
+              <p class="subtitle">Pick a question from the queue to start.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-questions" class="tab-panel">
+        <div class="card question-form-card">
+          <h3 id="question-form-title">Add a question</h3>
+          <form id="question-form">
+            <input type="hidden" id="question-id" />
+            <label>Question text</label>
+            <textarea id="question-text-input" rows="2" required></textarea>
+
+            <label>Photo (optional)</label>
+            <input type="file" id="question-image-input" accept="image/*" />
+            <img id="question-image-preview" class="image-preview" hidden />
+
+            <label>Answer choices (mark the correct one)</label>
+            <div id="choices-inputs" class="choices-inputs"></div>
+            <button type="button" class="secondary small" id="add-choice-btn">+ Add choice</button>
+
+            <label>Default timer (seconds)</label>
+            <input type="number" id="question-duration-input" min="5" max="120" value="20" />
+
+            <div class="form-actions">
+              <button type="submit">Save question</button>
+              <button type="button" class="ghost" id="cancel-edit-btn" hidden>Cancel edit</button>
+            </div>
+            <p id="question-form-error" class="error"></p>
+          </form>
+        </div>
+
+        <div class="card question-bank-card">
+          <h3>Question bank</h3>
+          <div id="question-bank-list" class="question-bank-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab-panel">
+        <div class="card">
+          <h3>Default answer timer</h3>
+          <p class="subtitle">Used for new questions unless overridden per-question or at start time.</p>
+          <div class="timer-stepper">
+            <button type="button" data-delta="-5">-5s</button>
+            <span id="default-duration-value">20s</span>
+            <button type="button" data-delta="5">+5s</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Results</h3>
+          <a id="export-link" href="/api/admin/export.csv" class="pill" style="text-decoration:none;">Export scoreboard CSV</a>
+        </div>
+      </section>
+    </div>
+  </template>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>BuzzMingle</title>
+  <link rel="stylesheet" href="/shared/base.css" />
+  <link rel="stylesheet" href="/play/play.css" />
+</head>
+<body>
+  <div id="app" class="center-screen">
+    <div class="card loading">Connecting&hellip;</div>
+  </div>
+
+  <template id="tpl-join">
+    <div class="card join-card">
+      <div class="brand" style="font-size:1.8rem; margin-bottom:0.25rem;"><span class="buzz">Buzz</span><span class="mingle">Mingle</span></div>
+      <p class="subtitle">Morningside Midweek Trivia</p>
+      <form id="join-form">
+        <label for="name-input">Your name</label>
+        <input id="name-input" maxlength="24" placeholder="e.g. Dana" autocomplete="off" required />
+        <button type="submit">Join the game</button>
+      </form>
+      <p id="join-error" class="error"></p>
+    </div>
+  </template>
+
+  <template id="tpl-lobby">
+    <div class="card status-card">
+      <div class="checkmark">&#10003;</div>
+      <h2>You're in, <span id="lobby-name"></span>!</h2>
+      <p class="subtitle">Sit tight&mdash;the host will start the next question soon.</p>
+    </div>
+  </template>
+
+  <template id="tpl-question">
+    <div class="question-screen">
+      <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+      <div class="card question-card">
+        <img id="question-image" class="question-image" hidden />
+        <h2 id="question-text"></h2>
+      </div>
+      <div id="choices" class="choices"></div>
+    </div>
+  </template>
+
+  <template id="tpl-waiting">
+    <div class="card status-card">
+      <div class="spinner"></div>
+      <h2>Answer locked in!</h2>
+      <p class="subtitle">Waiting for everyone else&hellip;</p>
+    </div>
+  </template>
+
+  <template id="tpl-result">
+    <div class="card status-card">
+      <div id="result-icon" class="result-icon"></div>
+      <h2 id="result-headline"></h2>
+      <p id="result-points" class="subtitle"></p>
+      <p class="pill">Total score: <span id="result-total"></span></p>
+    </div>
+  </template>
+
+  <template id="tpl-scoreboard">
+    <div class="card scoreboard-card">
+      <h2>Leaderboard</h2>
+      <ol id="scoreboard-list" class="scoreboard-list"></ol>
+    </div>
+  </template>
+
+  <template id="tpl-ended">
+    <div class="card status-card">
+      <div class="checkmark">&#127942;</div>
+      <h2>That's a wrap!</h2>
+      <p class="subtitle">Thanks for playing BuzzMingle.</p>
+      <ol id="final-list" class="scoreboard-list"></ol>
+    </div>
+  </template>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/play/play.js"></script>
+</body>
+</html>

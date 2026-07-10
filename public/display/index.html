@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BuzzMingle — Display</title>
+  <link rel="stylesheet" href="/shared/base.css" />
+  <link rel="stylesheet" href="/display/display.css" />
+</head>
+<body>
+  <div id="app" class="center-screen">
+    <div class="card">Connecting&hellip;</div>
+  </div>
+
+  <template id="tpl-qr">
+    <div class="qr-screen">
+      <div class="brand big-brand"><span class="buzz">Buzz</span><span class="mingle">Mingle</span></div>
+      <p class="tagline">Morningside Midweek Trivia</p>
+      <div class="qr-wrap">
+        <img id="qr-image" src="/api/qr.png" alt="Scan to join" />
+      </div>
+      <p class="join-url" id="join-url"></p>
+      <p class="joined-count"><span id="joined-count">0</span> players joined</p>
+    </div>
+  </template>
+
+  <template id="tpl-lobby">
+    <div class="lobby-screen">
+      <div class="brand big-brand"><span class="buzz">Buzz</span><span class="mingle">Mingle</span></div>
+      <h2>Get ready&hellip;</h2>
+      <p class="joined-count"><span id="joined-count">0</span> players in the game</p>
+    </div>
+  </template>
+
+  <template id="tpl-question">
+    <div class="question-screen">
+      <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+      <div class="question-body">
+        <img id="question-image" class="question-image" hidden />
+        <h1 id="question-text"></h1>
+        <div id="choices" class="choices"></div>
+      </div>
+      <p class="progress" id="progress-text"></p>
+    </div>
+  </template>
+
+  <template id="tpl-reveal">
+    <div class="reveal-screen">
+      <h2 id="reveal-answer" class="reveal-answer"></h2>
+      <div id="distribution" class="distribution"></div>
+      <div class="mini-scoreboard">
+        <h3>Leaderboard</h3>
+        <ol id="mini-scoreboard-list" class="scoreboard-list"></ol>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-scoreboard">
+    <div class="scoreboard-screen">
+      <h1>Leaderboard</h1>
+      <ol id="scoreboard-list" class="scoreboard-list big"></ol>
+    </div>
+  </template>
+
+  <template id="tpl-ended">
+    <div class="scoreboard-screen">
+      <h1>🏆 Final Results</h1>
+      <ol id="final-list" class="scoreboard-list big"></ol>
+    </div>
+  </template>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/display/display.js"></script>
+</body>
+</html>

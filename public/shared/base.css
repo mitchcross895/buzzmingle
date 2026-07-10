@@ -1,0 +1,97 @@
+:root {
+  --bg: #12102a;
+  --bg-alt: #1c1940;
+  --panel: #241f52;
+  --panel-light: #322a6e;
+  --text: #f5f3ff;
+  --text-dim: #b9b3e8;
+  --accent: #ff5da2;
+  --accent-2: #4fd8c4;
+  --accent-3: #ffd166;
+  --danger: #ff5d5d;
+  --success: #4fd8a2;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(circle at top, var(--bg-alt), var(--bg) 70%);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75em 1.5em;
+  font-weight: 700;
+  font-size: 1rem;
+  background: var(--accent);
+  color: #1a1030;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+button.secondary { background: var(--panel-light); color: var(--text); }
+button.ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--panel-light); }
+button.danger { background: var(--danger); color: #2a0d0d; }
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--panel-light);
+  border-radius: 10px;
+  padding: 0.65em 0.9em;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 1px;
+}
+
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.25em 0.9em;
+  border-radius: 999px;
+  background: var(--panel-light);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.center-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.brand .buzz { color: var(--accent); }
+.brand .mingle { color: var(--accent-2); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--panel-light); border-radius: 10px; }
